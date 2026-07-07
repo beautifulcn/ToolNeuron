@@ -15,8 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.Chat
 import com.dark.tool_neuron.model.ChatDocument
 import com.dark.tool_neuron.repo.RagManager
@@ -66,7 +68,7 @@ fun HomeScreen(
                 )
             }
             val cursor = context.contentResolver.query(uri, null, null, null, null)
-            var fileName = "Document"
+            var fileName = context.getString(R.string.document)
             var fileSize = 0L
             cursor?.use {
                 if (it.moveToFirst()) {
@@ -87,9 +89,9 @@ fun HomeScreen(
             .padding(innerPadding),
     ) {
         val retrievalLabel = when (retrievalStatus) {
-            RagManager.RetrievalStatus.RewritingQuery -> "Rewriting query…"
-            RagManager.RetrievalStatus.Searching -> "Searching documents…"
-            RagManager.RetrievalStatus.Reranking -> "Reranking results…"
+            RagManager.RetrievalStatus.RewritingQuery -> stringResource(R.string.rewriting_query)
+            RagManager.RetrievalStatus.Searching -> stringResource(R.string.searching_docs)
+            RagManager.RetrievalStatus.Reranking -> stringResource(R.string.reranking_results)
             RagManager.RetrievalStatus.Idle -> null
         }
         ChatMessageList(

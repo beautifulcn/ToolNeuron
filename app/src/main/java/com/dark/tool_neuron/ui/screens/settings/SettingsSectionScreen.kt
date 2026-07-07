@@ -19,7 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.ui.components.BodyLabel
 import com.dark.tool_neuron.ui.components.CaptionText
 import com.dark.tool_neuron.ui.screens.settings.components.SettingsDialogHost
@@ -56,7 +58,7 @@ fun SettingsSectionScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BodyLabel(text = "Nothing to configure here yet.")
+            BodyLabel(text = stringResource(R.string.no_config_yet))
         }
     } else {
         LazyColumn(

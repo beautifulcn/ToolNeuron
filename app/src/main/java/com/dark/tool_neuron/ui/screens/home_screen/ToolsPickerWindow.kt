@@ -21,9 +21,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.ui.components.SectionHeader
 import com.dark.tool_neuron.ui.icons.TnIcons
 import com.dark.tool_neuron.ui.theme.LocalDimens
@@ -62,7 +64,7 @@ fun ToolsPickerWindow(
             ),
             verticalArrangement = Arrangement.spacedBy(dimens.spacingSm),
         ) {
-            SectionHeader(title = "Tools")
+            SectionHeader(title = stringResource(R.string.tools_title))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -71,8 +73,8 @@ fun ToolsPickerWindow(
                 ToggleToolCard(
                     Modifier.weight(1f),
                     icon = TnIcons.Sparkles,
-                    label = "Thinking",
-                    description = if (thinkingSupported) "Step-by-step reasoning" else "Not supported",
+                    label = stringResource(R.string.tool_thinking),
+                    description = if (thinkingSupported) stringResource(R.string.tool_thinking_desc) else stringResource(R.string.tool_not_supported),
                     enabled = thinkingSupported,
                     active = thinkingEnabled,
                     onClick = onToggleThinking,
@@ -80,8 +82,8 @@ fun ToolsPickerWindow(
                 ToggleToolCard(
                     Modifier.weight(1f),
                     icon = TnIcons.Globe,
-                    label = "Web search",
-                    description = "3 queries, snippets, answer",
+                    label = stringResource(R.string.tool_web_search),
+                    description = stringResource(R.string.tool_web_search_desc),
                     enabled = true,
                     active = webSearchEnabled,
                     onClick = onToggleWebSearch,
@@ -95,16 +97,16 @@ fun ToolsPickerWindow(
                 ActionToolCard(
                     Modifier.weight(1f),
                     icon = TnIcons.Photo,
-                    label = "Image",
-                    description = if (canAttachImage) "Add a picture" else "Load a VLM",
+                    label = stringResource(R.string.tool_image),
+                    description = if (canAttachImage) stringResource(R.string.tool_image_desc) else stringResource(R.string.tool_image_load_vlm),
                     enabled = canAttachImage,
                     onClick = onAttachImage,
                 )
                 ActionToolCard(
                     Modifier.weight(1f),
                     icon = TnIcons.FileText,
-                    label = "Files",
-                    description = if (canAttachFiles) "Add document for RAG" else "Download a embedding model",
+                    label = stringResource(R.string.tool_files),
+                    description = if (canAttachFiles) stringResource(R.string.tool_files_desc) else stringResource(R.string.tool_files_download_embedding),
                     enabled = canAttachFiles,
                     onClick = onAttachFiles,
                 )
@@ -117,9 +119,9 @@ fun ToolsPickerWindow(
                 ActionToolCard(
                     Modifier.fillMaxWidth(),
                     icon = TnIcons.Sparkles,
-                    label = "Compact chat",
-                    description = if (canCompact) "Summarize and free context"
-                                  else "Need a loaded model and a non-empty chat",
+                    label = stringResource(R.string.tool_compact_chat),
+                    description = if (canCompact) stringResource(R.string.tool_compact_chat_desc)
+                                  else stringResource(R.string.tool_compact_chat_req),
                     enabled = canCompact,
                     onClick = onCompactChat,
                 )

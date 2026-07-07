@@ -35,10 +35,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.ui.components.ActionButton
 import com.dark.tool_neuron.ui.icons.TnIcons
 import com.dark.tool_neuron.ui.theme.Motion
@@ -98,12 +100,12 @@ fun ModelStoreScreen(
                 )
             } else {
                 TopAppBar(
-                    title = { Text("Model Store") },
+                    title = { Text(stringResource(R.string.model_store_title)) },
                     navigationIcon = {
                         ActionButton(
                             onClickListener = onNavigateBack,
                             icon = TnIcons.ArrowLeft,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.back)
                         )
                     },
                     actions = {
@@ -111,13 +113,13 @@ fun ModelStoreScreen(
                             ActionButton(
                                 onClickListener = { viewModel.refreshModels() },
                                 icon = TnIcons.Refresh,
-                                contentDescription = "Refresh"
+                                contentDescription = stringResource(R.string.refresh)
                             )
                             Spacer(Modifier.width(4.dp))
                             ActionButton(
                                 onClickListener = { showSearch = true },
                                 icon = TnIcons.Search,
-                                contentDescription = "Search"
+                                contentDescription = stringResource(R.string.search)
                             )
                             Spacer(Modifier.width(4.dp))
                         }
@@ -125,7 +127,7 @@ fun ModelStoreScreen(
                             ActionButton(
                                 onClickListener = onNavigateToDownloads,
                                 icon = TnIcons.Download,
-                                contentDescription = "Downloads",
+                                contentDescription = stringResource(R.string.downloads_title),
                             )
                             if (activeDownloadCount > 0) {
                                 Box(
@@ -160,7 +162,7 @@ fun ModelStoreScreen(
                     onClick = { viewModel.selectTab(StoreTab.MODELS) },
                     text = {
                         Text(
-                            "Store",
+                            stringResource(R.string.store),
                             fontWeight = if (selectedTab == StoreTab.MODELS) FontWeight.SemiBold else FontWeight.Normal
                         )
                     }
@@ -170,7 +172,7 @@ fun ModelStoreScreen(
                     onClick = { viewModel.selectTab(StoreTab.INSTALLED) },
                     text = {
                         Text(
-                            "Installed",
+                            stringResource(R.string.installed),
                             fontWeight = if (selectedTab == StoreTab.INSTALLED) FontWeight.SemiBold else FontWeight.Normal
                         )
                     }
@@ -180,7 +182,7 @@ fun ModelStoreScreen(
                     onClick = { viewModel.selectTab(StoreTab.SETTINGS) },
                     text = {
                         Text(
-                            "Settings",
+                            stringResource(R.string.settings),
                             fontWeight = if (selectedTab == StoreTab.SETTINGS) FontWeight.SemiBold else FontWeight.Normal
                         )
                     }

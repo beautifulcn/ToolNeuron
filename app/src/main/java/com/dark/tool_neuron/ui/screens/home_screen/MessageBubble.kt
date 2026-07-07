@@ -29,12 +29,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.ChatMessage
 import com.dark.tool_neuron.model.MessageKind
 import com.dark.tool_neuron.ui.components.markdown.MarkdownText
@@ -147,7 +149,7 @@ private fun CompactSummaryCard(
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "Conversation summary",
+                        text = stringResource(R.string.conv_summary),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
@@ -432,7 +434,7 @@ private fun AssistantBubble(
     if (editing) {
         EditMessageDialog(
             initialText = message.content,
-            confirmLabel = "Save",
+            confirmLabel = stringResource(R.string.save),
             onConfirm = { newContent ->
                 editing = false
                 onEdit(newContent)
@@ -480,7 +482,7 @@ private fun UserImageThumbnails(uris: List<String>) {
                 if (bitmap != null) {
                     Image(
                         bitmap = bitmap.asImageBitmap(),
-                        contentDescription = "Attached image",
+                        contentDescription = stringResource(R.string.attached_image),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth(),
                     )

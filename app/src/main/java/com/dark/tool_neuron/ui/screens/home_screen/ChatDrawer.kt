@@ -34,10 +34,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.dark.tool_neuron.BuildConfig
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.Chat
 import com.dark.tool_neuron.ui.components.ActionButton
 import com.dark.tool_neuron.ui.components.ActionTextButton
@@ -170,7 +172,7 @@ fun ChatDrawerContent(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No chats yet",
+                            text = stringResource(R.string.no_chats_yet),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                         )
@@ -188,9 +190,9 @@ fun ChatDrawerContent(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DrawerQuickLink(icon = TnIcons.BookOpen, label = "Guide", onClick = onNavigateToGuide)
-            DrawerQuickLink(icon = TnIcons.Info, label = "Dev Notes", onClick = onNavigateToDevNotes)
-            DrawerQuickLink(icon = TnIcons.Star, label = "Credits", onClick = onNavigateToCredits)
+            DrawerQuickLink(icon = TnIcons.BookOpen, label = stringResource(R.string.guide), onClick = onNavigateToGuide)
+            DrawerQuickLink(icon = TnIcons.Info, label = stringResource(R.string.dev_notes), onClick = onNavigateToDevNotes)
+            DrawerQuickLink(icon = TnIcons.Star, label = stringResource(R.string.credits), onClick = onNavigateToCredits)
         }
     }
 
@@ -217,7 +219,7 @@ private fun ExportFormatDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = "Export chat",
+                text = stringResource(R.string.export_chat),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -237,7 +239,7 @@ private fun ExportFormatDialog(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Markdown keeps the formatting. Plain text strips code fences, LaTeX, and styling for a clean readable copy.",
+                    text = stringResource(R.string.export_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -247,14 +249,14 @@ private fun ExportFormatDialog(
             ActionTextButton(
                 onClickListener = { onPick(com.dark.tool_neuron.util.ExportFormat.Markdown) },
                 icon = TnIcons.FileText,
-                text = "Markdown",
+                text = stringResource(R.string.markdown),
             )
         },
         dismissButton = {
             ActionTextButton(
                 onClickListener = { onPick(com.dark.tool_neuron.util.ExportFormat.PlainText) },
                 icon = TnIcons.FileText,
-                text = "Plain text",
+                text = stringResource(R.string.plain_text),
             )
         },
     )
@@ -333,12 +335,12 @@ private fun ChatItem(
                         if (chat.forkedFromChatId != null) {
                             Icon(
                                 imageVector = TnIcons.Fork,
-                                contentDescription = "Forked chat",
+                                contentDescription = stringResource(R.string.forked_chat),
                                 modifier = Modifier.size(dimens.iconSm),
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                text = "Forked",
+                                text = stringResource(R.string.forked),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -366,8 +368,9 @@ private fun ChatItem(
             expanded = showMenu,
             onDismissRequest = { showMenu = false }
         ) {
+            val pinText = if (chat.isPinned) stringResource(R.string.unpin) else stringResource(R.string.pin)
             DropdownMenuItem(
-                text = { Text(if (chat.isPinned) "Unpin" else "Pin") },
+                text = { Text(pinText) },
                 onClick = {
                     showMenu = false
                     onPin()
@@ -377,7 +380,7 @@ private fun ChatItem(
                 }
             )
             DropdownMenuItem(
-                text = { Text("Share / Export") },
+                text = { Text(stringResource(R.string.share_export)) },
                 onClick = {
                     showMenu = false
                     onShare()
@@ -387,7 +390,7 @@ private fun ChatItem(
                 }
             )
             DropdownMenuItem(
-                text = { Text("Delete") },
+                text = { Text(stringResource(R.string.delete)) },
                 onClick = {
                     showMenu = false
                     onDelete()

@@ -10,6 +10,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.ChatMessage
 import com.dark.tool_neuron.model.ui.ActionIcon
 import com.dark.tool_neuron.model.ui.ActionItem
@@ -48,15 +50,25 @@ fun MessageActions(
         }
     }
 
+    val copyDesc = stringResource(R.string.copy)
+    val loadingVoiceDesc = stringResource(R.string.loading_voice)
+    val stopSpeakingDesc = stringResource(R.string.stop_speaking)
+    val speakDesc = stringResource(R.string.speak)
+    val editDesc = stringResource(R.string.edit_message)
+    val regenerateDesc = stringResource(R.string.regenerate)
+    val forkDesc = stringResource(R.string.fork_new_chat)
+    val deleteDesc = stringResource(R.string.delete)
+    val copiedToast = stringResource(R.string.copied)
+
     val actions = buildList {
         add(
             ActionItem(
                 icon = ActionIcon.Vector(if (copied) TnIcons.CircleCheck else TnIcons.Copy),
                 onClick = {
-                    copyToClipboard(context, message.content)
+                    copyToClipboard(context, message.content, copiedToast)
                     copied = true
                 },
-                contentDescription = "Copy",
+                contentDescription = copyDesc,
             )
         )
         if (message.role == ROLE_ASSISTANT && canSpeak && message.content.isNotBlank()) {
@@ -66,9 +78,9 @@ fun MessageActions(
                     icon = ActionIcon.Vector(if (active) TnIcons.PlayerStop else TnIcons.Volume),
                     onClick = onSpeakToggle,
                     contentDescription = when {
-                        isSpeakLoading -> "Loading voice"
-                        isSpeaking -> "Stop speaking"
-                        else -> "Speak"
+                        isSpeakLoading -> loadingVoiceDesc
+                        isSpeaking -> stopSpeakingDesc
+                        else -> speakDesc
                     },
                     isLoading = isSpeakLoading,
                 )
@@ -79,7 +91,7 @@ fun MessageActions(
                 ActionItem(
                     icon = ActionIcon.Vector(TnIcons.Edit),
                     onClick = onEdit,
-                    contentDescription = "Edit",
+                    contentDescription = editDesc,
                 )
             )
         }
@@ -88,7 +100,7 @@ fun MessageActions(
                 ActionItem(
                     icon = ActionIcon.Vector(TnIcons.Refresh),
                     onClick = onRegenerate,
-                    contentDescription = "Regenerate",
+                    contentDescription = regenerateDesc,
                 )
             )
         }
@@ -97,7 +109,7 @@ fun MessageActions(
                 ActionItem(
                     icon = ActionIcon.Vector(TnIcons.Fork),
                     onClick = { onFork(message.id) },
-                    contentDescription = "Fork into new chat",
+                    contentDescription = forkDesc,
                 )
             )
         }
@@ -106,7 +118,7 @@ fun MessageActions(
                 ActionItem(
                     icon = ActionIcon.Vector(TnIcons.Trash),
                     onClick = { onDelete(message.id) },
-                    contentDescription = "Delete",
+                    contentDescription = deleteDesc,
                 )
             )
         }
@@ -115,7 +127,7 @@ fun MessageActions(
     MultiActionButton(actions = actions, modifier = modifier)
 }
 
-private fun copyToClipboard(context: Context, text: String) {
+private fun copyToClipboard(context: Context, text: String, toastText: String) {
     SecureClipboard.copy(context, "message", text)
-    Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, toastText, Toast.LENGTH_SHORT).show()
 }

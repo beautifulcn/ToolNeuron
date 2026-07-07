@@ -9,7 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.ModelInfo
 import com.dark.tool_neuron.ui.components.SectionHeader
 import com.dark.tool_neuron.ui.components.model_list.InstalledModelList
@@ -43,7 +45,7 @@ fun LoadModelWindow(
             modifier = Modifier.padding(horizontal = dimens.spacingMd, vertical = dimens.spacingSm),
             verticalArrangement = Arrangement.spacedBy(dimens.spacingXs),
         ) {
-            SectionHeader(title = "Models")
+            SectionHeader(title = stringResource(R.string.tab_models))
             InstalledModelList(
                 models = models,
                 loadState = loadState,
