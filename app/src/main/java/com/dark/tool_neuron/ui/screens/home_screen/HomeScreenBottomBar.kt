@@ -48,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.ContentScale
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.ChatDocument
 import com.dark.tool_neuron.model.NavScreens
 import com.dark.tool_neuron.ui.components.CompactProgressBar
@@ -331,7 +333,8 @@ private fun InputBar(
 ) {
     val dimens = LocalDimens.current
     val tnShapes = LocalTnShapes.current
-    val contextText = if (isModelLoaded) "Context ${(contextUsage * 100).toInt()}%" else "Context --"
+    val contextText = if (isModelLoaded) stringResource(R.string.context_usage, (contextUsage * 100).toInt())
+                      else stringResource(R.string.context_none)
     val contextProgress = if (isModelLoaded) contextUsage else 0f
 
     Surface(
@@ -344,7 +347,7 @@ private fun InputBar(
             TnTextField(
                 value = text,
                 onValueChange = onTextChange,
-                placeholder = "Send a message...",
+                placeholder = stringResource(R.string.send_message_hint),
                 modifier = Modifier.fillMaxWidth(),
                 maxLines = 5,
             )
@@ -374,7 +377,7 @@ private fun InputBar(
                 ActionButton(
                     onClickListener = onMicClick,
                     icon = TnIcons.Mic,
-                    contentDescription = "Voice input",
+                    contentDescription = stringResource(R.string.voice_input),
                 )
                 Spacer(Modifier.width(dimens.spacingXs))
                 SendOrStopButton(
@@ -403,7 +406,7 @@ private fun ToolsToggleButton(
     ActionButton(
         onClickListener = onClick,
         icon = TnIcons.Plus,
-        contentDescription = if (open) "Close tools" else "Open tools",
+        contentDescription = if (open) stringResource(R.string.close_tools) else stringResource(R.string.open_tools),
         colors = colors,
     )
 }
@@ -587,7 +590,7 @@ private fun VlmErrorBanner(
                 )
                 Icon(
                     imageVector = TnIcons.X,
-                    contentDescription = "Dismiss",
+                    contentDescription = stringResource(R.string.dismiss),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier
                         .size(dimens.iconSm)
@@ -642,7 +645,7 @@ private fun SendOrStopButton(
         ActionProgressButton(
             onClickListener = onStop,
             icon = TnIcons.PlayerStop,
-            contentDescription = "Stop generation",
+            contentDescription = stringResource(R.string.stop_generation),
             colors = IconButtonDefaults.filledIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -652,7 +655,7 @@ private fun SendOrStopButton(
         ActionButton(
             onClickListener = onSend,
             icon = TnIcons.Send,
-            contentDescription = "Send",
+            contentDescription = stringResource(R.string.send),
             enabled = canSend,
             shape = tnShapes.full,
             colors = IconButtonDefaults.filledIconButtonColors(
@@ -720,8 +723,12 @@ private fun RagStatusBanner(
                 }
                 val msg = when {
                     error != null -> error
-                    isIngesting   -> "Parsing and indexing document..."
-                    else          -> "RAG active via $embeddingName · $docCount doc${if (docCount == 1) "" else "s"}"
+                    isIngesting   -> stringResource(R.string.parsing_indexing)
+                    else          -> {
+                        val docType = if (docCount == 1) stringResource(R.string.document_count_single)
+                                      else stringResource(R.string.document_count_plural, docCount)
+                        stringResource(R.string.rag_active, embeddingName ?: "", docCount, docType)
+                    }
                 }
                 Text(
                     text = msg,
@@ -734,7 +741,7 @@ private fun RagStatusBanner(
                 if (error != null) {
                     Icon(
                         imageVector = TnIcons.X,
-                        contentDescription = "Dismiss",
+                        contentDescription = stringResource(R.string.dismiss),
                         tint = fg,
                         modifier = Modifier
                             .size(dimens.iconSm)
@@ -782,7 +789,7 @@ private fun DocumentChip(
             )
             Icon(
                 imageVector = TnIcons.X,
-                contentDescription = "Remove",
+                contentDescription = stringResource(R.string.remove),
                 modifier = Modifier
                     .size(12.dp)
                     .clickable(

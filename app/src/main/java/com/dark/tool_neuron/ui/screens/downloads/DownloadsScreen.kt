@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +36,7 @@ import com.dark.download_manager.HxdState
 import com.dark.download_manager.HxdStatus
 import com.dark.download_manager.formatBytes
 import com.dark.tool_neuron.model.DownloadHistoryEntry
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.model.DownloadHistoryStatus
 import com.dark.tool_neuron.ui.components.ActionButton
 import com.dark.tool_neuron.ui.components.TnIndeterminateProgressBar
@@ -124,7 +126,7 @@ private fun SectionHeader(
             ActionButton(
                 onClickListener = onClear,
                 icon = TnIcons.Trash,
-                contentDescription = "Clear history",
+                contentDescription = stringResource(R.string.clear_history),
             )
         }
     }
@@ -161,7 +163,7 @@ private fun ActiveRow(item: ActiveDownloadItem, onCancel: () -> Unit) {
                 ActionButton(
                     onClickListener = onCancel,
                     icon = TnIcons.X,
-                    contentDescription = "Cancel download",
+                    contentDescription = stringResource(R.string.cancel),
                 )
             }
             ActiveProgress(state = state)
@@ -174,7 +176,7 @@ private fun ActiveProgress(state: HxdState) {
     val dimens = LocalDimens.current
     when (state.status) {
         HxdStatus.QUEUED -> Text(
-            text = "Queued",
+            text = stringResource(R.string.queued),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -182,7 +184,7 @@ private fun ActiveProgress(state: HxdState) {
             TnIndeterminateProgressBar(modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(dimens.spacingXxs))
             Text(
-                text = "Connecting…",
+                text = stringResource(R.string.connecting),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -196,7 +198,7 @@ private fun ActiveProgress(state: HxdState) {
             }
             Spacer(Modifier.height(dimens.spacingXxs))
             Text(
-                text = "Paused",
+                text = stringResource(R.string.paused),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -253,9 +255,9 @@ private fun HistoryRow(entry: DownloadHistoryEntry) {
         DownloadHistoryStatus.CANCELLED -> TnIcons.X
     }
     val statusLabel = when (entry.status) {
-        DownloadHistoryStatus.COMPLETED -> "Completed"
-        DownloadHistoryStatus.FAILED -> "Failed"
-        DownloadHistoryStatus.CANCELLED -> "Cancelled"
+        DownloadHistoryStatus.COMPLETED -> stringResource(R.string.completed)
+        DownloadHistoryStatus.FAILED -> stringResource(R.string.failed)
+        DownloadHistoryStatus.CANCELLED -> stringResource(R.string.cancelled)
     }
     Surface(
         shape = shapes.cardSmall,
@@ -376,12 +378,12 @@ private fun EmptyState() {
                 }
             }
             Text(
-                text = "No downloads yet",
+                text = stringResource(R.string.no_downloads_yet),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
-                text = "Downloads you start from the Store or Image Task will appear here.",
+                text = stringResource(R.string.downloads_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

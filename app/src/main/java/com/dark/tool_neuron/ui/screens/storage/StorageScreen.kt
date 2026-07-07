@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -38,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dark.download_manager.formatBytes
 import com.dark.tool_neuron.repo.StorageCategoryId
 import com.dark.tool_neuron.repo.StorageCategorySnapshot
+import com.dark.tool_neuron.R
 import com.dark.tool_neuron.repo.StorageSnapshot
 import com.dark.tool_neuron.ui.components.ActionTextButton
 import com.dark.tool_neuron.ui.components.SectionHeader
@@ -85,7 +87,7 @@ fun StorageScreen(
 
             item(key = "section-header") {
                 Box(modifier = Modifier.padding(top = dimens.spacingSm)) {
-                    SectionHeader(title = "By category")
+                    SectionHeader(title = stringResource(R.string.storage_by_category))
                 }
             }
 
@@ -158,7 +160,7 @@ private fun HeroCard(snapshot: StorageSnapshot?, isLoading: Boolean) {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(dimens.spacingXxs)) {
                 Text(
-                    text = "Total used on this device",
+                    text = stringResource(R.string.storage_total_used),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                 )
@@ -507,7 +509,7 @@ private fun ConfirmClearDialog(
                 modifier = Modifier.size(28.dp),
             )
         },
-        title = { Text("Free ${formatBytes(sizeBytes)}?") },
+        title = { Text(stringResource(R.string.storage_free_space, formatBytes(sizeBytes))) },
         text = {
             Text(
                 text = dialogBodyFor(id),
@@ -521,10 +523,10 @@ private fun ConfirmClearDialog(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
-            ) { Text("Delete ${meta.title.lowercase()}") }
+            ) { Text(stringResource(R.string.delete) + " " + meta.title.lowercase()) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
 }
